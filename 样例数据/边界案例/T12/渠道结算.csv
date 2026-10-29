@@ -1,0 +1,2 @@
+settlement_id,channel_id,order_id,period_start,period_end,currency,gross_amount,refund_amount,commission_rate,commission_amount,net_amount
+ST12,CH001,T12,2026-08-01,2026-08-31,CNY,0.05,0.00,.10,0.01,0.04

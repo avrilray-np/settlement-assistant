@@ -1,0 +1,3 @@
+settlement_id,channel_id,order_id,period_start,period_end,currency,gross_amount,refund_amount,commission_rate,commission_amount,net_amount
+SX02,CH001,X02,2026-08-01,2026-08-31,CNY,2000.00,0.00,.10,200.00,1800.00
+SX02,CH001,X02,2026-08-01,2026-08-31,CNY,2000.00,0.00,.10,200.00,1800.00

@@ -1,0 +1,889 @@
+{
+  "schema_version": "1.0",
+  "demo_tasks": {
+    "CH001": {
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "normal_order_ids": [
+        "CH001-N001",
+        "CH001-N002",
+        "CH001-N003",
+        "CH001-N004",
+        "CH001-N005",
+        "CH001-N006",
+        "CH001-N007",
+        "CH001-N008",
+        "CH001-N009",
+        "CH001-N010",
+        "CH001-N011",
+        "CH001-N012",
+        "CH001-N013",
+        "CH001-N014",
+        "CH001-N015",
+        "CH001-N016",
+        "CH001-N017",
+        "CH001-N018",
+        "CH001-N019",
+        "CH001-N020"
+      ],
+      "cases": [
+        {
+          "order_ids": [
+            "CH001-RATE"
+          ],
+          "rules": [
+            "R03",
+            "R05"
+          ],
+          "delta_amount": "-2.00",
+          "priority": "NORMAL"
+        },
+        {
+          "order_ids": [
+            "CH001-DUP"
+          ],
+          "rules": [
+            "R02"
+          ],
+          "delta_amount": null,
+          "priority": "NORMAL"
+        },
+        {
+          "order_ids": [
+            "CH001-MISSING_S"
+          ],
+          "rules": [
+            "R01"
+          ],
+          "delta_amount": null,
+          "priority": "NORMAL",
+          "direction": "MISSING_IN_SETTLEMENT"
+        },
+        {
+          "order_ids": [
+            "CH001-MISSING_I"
+          ],
+          "rules": [
+            "R01"
+          ],
+          "delta_amount": null,
+          "priority": "NORMAL",
+          "direction": "MISSING_IN_INTERNAL"
+        },
+        {
+          "order_ids": [
+            "CH001-REFUND"
+          ],
+          "rules": [
+            "R04",
+            "R05"
+          ],
+          "delta_amount": "18.00",
+          "priority": "NORMAL"
+        },
+        {
+          "order_ids": [
+            "CH001-NET"
+          ],
+          "rules": [
+            "R05"
+          ],
+          "delta_amount": "-5.00",
+          "priority": "NORMAL"
+        }
+      ],
+      "summary": {
+        "internal_rows": 25,
+        "settlement_rows": 26,
+        "normal_orders": 20,
+        "case_count": 6,
+        "not_evaluated_cases": 3,
+        "comparable_delta_total": "11.00"
+      }
+    },
+    "CH002": {
+      "task": {
+        "channel_id": "CH002",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".08",
+      "normal_order_ids": [
+        "CH002-N001",
+        "CH002-N002",
+        "CH002-N003",
+        "CH002-N004",
+        "CH002-N005",
+        "CH002-N006",
+        "CH002-N007",
+        "CH002-N008",
+        "CH002-N009",
+        "CH002-N010",
+        "CH002-N011",
+        "CH002-N012",
+        "CH002-N013",
+        "CH002-N014",
+        "CH002-N015",
+        "CH002-N016",
+        "CH002-N017",
+        "CH002-N018",
+        "CH002-N019",
+        "CH002-N020"
+      ],
+      "cases": [
+        {
+          "order_ids": [
+            "CH002-RATE"
+          ],
+          "rules": [
+            "R03",
+            "R05"
+          ],
+          "delta_amount": "-4.00",
+          "priority": "NORMAL"
+        },
+        {
+          "order_ids": [
+            "CH002-DUP"
+          ],
+          "rules": [
+            "R02"
+          ],
+          "delta_amount": null,
+          "priority": "NORMAL"
+        },
+        {
+          "order_ids": [
+            "CH002-MISSING_S"
+          ],
+          "rules": [
+            "R01"
+          ],
+          "delta_amount": null,
+          "priority": "NORMAL",
+          "direction": "MISSING_IN_SETTLEMENT"
+        },
+        {
+          "order_ids": [
+            "CH002-MISSING_I"
+          ],
+          "rules": [
+            "R01"
+          ],
+          "delta_amount": null,
+          "priority": "NORMAL",
+          "direction": "MISSING_IN_INTERNAL"
+        },
+        {
+          "order_ids": [
+            "CH002-REFUND"
+          ],
+          "rules": [
+            "R04",
+            "R05"
+          ],
+          "delta_amount": "18.40",
+          "priority": "NORMAL"
+        },
+        {
+          "order_ids": [
+            "CH002-NET"
+          ],
+          "rules": [
+            "R05"
+          ],
+          "delta_amount": "-5.00",
+          "priority": "NORMAL"
+        }
+      ],
+      "summary": {
+        "internal_rows": 25,
+        "settlement_rows": 26,
+        "normal_orders": 20,
+        "case_count": 6,
+        "not_evaluated_cases": 3,
+        "comparable_delta_total": "9.40"
+      }
+    }
+  },
+  "contracts": {
+    "CH001": {
+      "file": "CH001/合同.pdf",
+      "fields": {
+        "contract_id": "DEMO-CH001-2026",
+        "channel_id": "CH001",
+        "currency": "CNY",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "commission_rate": ".10",
+        "commission_base": "NET_AFTER_REFUND",
+        "settlement_cycle": "CALENDAR_MONTH"
+      },
+      "evidence_by_field": {
+        "contract_id": {
+          "page": 1,
+          "quote": "合同编号：DEMO-CH001-2026"
+        },
+        "channel_id": {
+          "page": 1,
+          "quote": "渠道编号：CH001"
+        },
+        "currency": {
+          "page": 1,
+          "quote": "结算币种：CNY（人民币）。"
+        },
+        "effective_from": {
+          "page": 1,
+          "quote": "合同有效期：2026-01-01 至 2026-12-31，首尾日期均包含。"
+        },
+        "effective_to": {
+          "page": 1,
+          "quote": "合同有效期：2026-01-01 至 2026-12-31，首尾日期均包含。"
+        },
+        "commission_rate": {
+          "page": 1,
+          "quote": "固定佣金率：10%。本合同有效期内采用该固定费率。"
+        },
+        "commission_base": {
+          "page": 1,
+          "quote": "佣金计费基数为每笔订单原始金额减去本周期累计退款金额。"
+        },
+        "settlement_cycle": {
+          "page": 1,
+          "quote": "结算周期为自然月，每月首日至月末最后一日，首尾日期均包含。"
+        }
+      }
+    },
+    "CH002": {
+      "file": "CH002/合同.pdf",
+      "fields": {
+        "contract_id": "DEMO-CH002-2026",
+        "channel_id": "CH002",
+        "currency": "CNY",
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31",
+        "commission_rate": ".08",
+        "commission_base": "NET_AFTER_REFUND",
+        "settlement_cycle": "CALENDAR_MONTH"
+      },
+      "evidence_by_field": {
+        "contract_id": {
+          "page": 1,
+          "quote": "合同编号：DEMO-CH002-2026"
+        },
+        "channel_id": {
+          "page": 1,
+          "quote": "渠道编号：CH002"
+        },
+        "currency": {
+          "page": 1,
+          "quote": "结算币种：CNY（人民币）。"
+        },
+        "effective_from": {
+          "page": 1,
+          "quote": "合同有效期：2026-01-01 至 2026-12-31，首尾日期均包含。"
+        },
+        "effective_to": {
+          "page": 1,
+          "quote": "合同有效期：2026-01-01 至 2026-12-31，首尾日期均包含。"
+        },
+        "commission_rate": {
+          "page": 1,
+          "quote": "固定佣金率：8%。本合同有效期内采用该固定费率。"
+        },
+        "commission_base": {
+          "page": 1,
+          "quote": "佣金计费基数为每笔订单原始金额减去本周期累计退款金额。"
+        },
+        "settlement_cycle": {
+          "page": 1,
+          "quote": "结算周期为自然月，每月首日至月末最后一日，首尾日期均包含。"
+        }
+      }
+    }
+  },
+  "boundary_cases": [
+    {
+      "id": "T01",
+      "folder": "边界案例/T01",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": "0.00",
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T02",
+      "folder": "边界案例/T02",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R03",
+          "R05"
+        ],
+        "delta_amount": "-2.00",
+        "check_codes": [
+          "COMMISSION",
+          "NET"
+        ],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T03",
+      "folder": "边界案例/T03",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R02"
+        ],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T04",
+      "folder": "边界案例/T04",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R01"
+        ],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": "MISSING_IN_SETTLEMENT",
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T05",
+      "folder": "边界案例/T05",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R01"
+        ],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": "MISSING_IN_INTERNAL",
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T06",
+      "folder": "边界案例/T06",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R04",
+          "R05"
+        ],
+        "delta_amount": "18.00",
+        "check_codes": [
+          "REFUND",
+          "COMMISSION",
+          "NET"
+        ],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T07",
+      "folder": "边界案例/T07",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R05"
+        ],
+        "delta_amount": "-5.00",
+        "check_codes": [
+          "NET",
+          "STATEMENT_ARITHMETIC"
+        ],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T08_missing",
+      "folder": "边界案例/T08_missing",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": "REQUIRED_FIELD"
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T08_period",
+      "folder": "边界案例/T08_period",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": "PERIOD_MISMATCH"
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T09",
+      "folder": "边界案例/T09",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R05"
+        ],
+        "delta_amount": "-1000.00",
+        "check_codes": [
+          "COMMISSION",
+          "NET"
+        ],
+        "direction": null,
+        "priority": "HIGH",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T10_conflict",
+      "folder": "边界案例/T10_conflict",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": "CONTRACT_CONFLICT"
+      },
+      "note": "",
+      "contract": "合同边界/冲突费率.pdf"
+    },
+    {
+      "id": "T10_missing_base",
+      "folder": "边界案例/T10_missing_base",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": "CONTRACT_MISSING_BASE"
+      },
+      "note": "",
+      "contract": "合同边界/缺少计佣基数.pdf"
+    },
+    {
+      "id": "T11",
+      "folder": "边界案例/T11",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": "0.00",
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T12",
+      "folder": "边界案例/T12",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": "0.00",
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T13",
+      "folder": "边界案例/T13",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": "0.01",
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T14",
+      "folder": "边界案例/T14",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R05"
+        ],
+        "delta_amount": "0.02",
+        "check_codes": [
+          "NET",
+          "STATEMENT_ARITHMETIC"
+        ],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T15",
+      "folder": "边界案例/T15",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R05"
+        ],
+        "delta_amount": "-9.00",
+        "check_codes": [
+          "REFUND",
+          "COMMISSION",
+          "NET"
+        ],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T16_duplicate",
+      "folder": "边界案例/T16_duplicate",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": "INTERNAL_DUPLICATE"
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T16_amount",
+      "folder": "边界案例/T16_amount",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": "INVALID_AMOUNT"
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T16_refund",
+      "folder": "边界案例/T16_refund",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": "REFUND_EXCEEDS_GROSS"
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T16_empty",
+      "folder": "边界案例/T16_empty",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": "EMPTY_DATA"
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "T17",
+      "folder": "边界案例/T17",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R02"
+        ],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "X01_zero_rate",
+      "folder": "边界案例/X01_zero_rate",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R03"
+        ],
+        "delta_amount": "0.00",
+        "check_codes": [],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "X02_exact_duplicate",
+      "folder": "边界案例/X02_exact_duplicate",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R02"
+        ],
+        "delta_amount": null,
+        "check_codes": [],
+        "direction": null,
+        "priority": "HIGH",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    },
+    {
+      "id": "X03_refund_over",
+      "folder": "边界案例/X03_refund_over",
+      "task": {
+        "channel_id": "CH001",
+        "period_start": "2026-08-01",
+        "period_end": "2026-08-31",
+        "currency": "CNY"
+      },
+      "rate": ".10",
+      "expected": {
+        "rules": [
+          "R05"
+        ],
+        "delta_amount": "-0.02",
+        "check_codes": [
+          "REFUND",
+          "NET"
+        ],
+        "direction": null,
+        "priority": "NORMAL",
+        "blocked": null
+      },
+      "note": "",
+      "contract": "CH001/合同.pdf"
+    }
+  ]
+}

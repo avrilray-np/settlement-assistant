@@ -1,0 +1,2 @@
+channel_id,order_id,order_date,currency,gross_amount,refund_amount
+CH001,T02,2026-08-05,CNY,100.00,0.00

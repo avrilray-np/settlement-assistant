@@ -1,0 +1,24 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.env
+
+.env.*
+
+!.env.example
+
+.vercel/
+
+# Local collaboration records and generated review artifacts
+TASK_STATE.md
+DEClog*.md
+测试/*
+!测试/标准答案.json
+!测试/标准答案.md
+!测试/独立核验.py
+*.zip
+*.sqlite3
+*.sqlite3-*
