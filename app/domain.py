@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import re
+import unicodedata
 import uuid
 from collections import defaultdict
 from datetime import date
@@ -95,26 +96,35 @@ def parse_csv(content, kind, task, file_id):
         err('CSV_SYNTAX',reader.line_num,None,'CSV引号或记录格式错误。')
     return rows,errors
 
+def contract_text(text):
+    # Match compatibility glyphs emitted by PDFs without changing evidence text.
+    return re.sub(r'[\s\x00-\x1f\x7f]+', '', unicodedata.normalize('NFKC', text))
+
+def contract_language(text):
+    return 'ja' if re.search(r'(?:契約番号|チャネル番号|契約有効期間|固定手数料率)[：:]', contract_text(text)) else 'zh'
+
 def candidates(field, text):
-    s=compact(text)
+    s=contract_text(text)
     patterns={
-      'contract_id':r'合同编号[：:]([A-Za-z0-9_-]+)',
-      'channel_id':r'渠道编号[：:]([A-Za-z0-9_-]+)',
-      'currency':r'结算币种[：:]([A-Z]{3})',
-      'commission_rate':r'佣金率[：:]?(\d+(?:\.\d+)?)%',
+      'contract_id':r'(?:合同编号|契約番号)[：:]([A-Za-z0-9_-]+)',
+      'channel_id':r'(?:渠道编号|チャネル番号)[：:]([A-Za-z0-9_-]+)',
+      'currency':r'(?:结算币种|精算通貨)[：:]([A-Z]{3})',
+      'commission_rate':r'(?:佣金率[：:]?|固定手数料率[：:])(\d+(?:\.\d+)?)%',
     }
     if field in patterns:
         values=re.findall(patterns[field],s)
         return [format(Decimal(v)/100,'f') for v in values] if field=='commission_rate' else values
     if field in ['effective_from','effective_to']:
-        pairs=re.findall(r'合同有效期[：:](\d{4}-\d{2}-\d{2})至(\d{4}-\d{2}-\d{2})',s)
+        pairs=re.findall(r'(?:合同有效期|契約有効期間)[：:](\d{4}-\d{2}-\d{2})(?:至|[〜~～])(\d{4}-\d{2}-\d{2})',s)
         return [x[0 if field=='effective_from' else 1] for x in pairs]
     if field=='commission_base':
         values=[]
         if '佣金计费基数为每笔订单原始金额减去本周期累计退款金额' in s:values.append('NET_AFTER_REFUND')
+        if re.search(r'手数料算定基準額[：:]各注文の元金額から当該精算期間内の累計返金額を差し引いた金額(?:とします)?[。.]?$',s):values.append('NET_AFTER_REFUND')
         if re.search(r'(?:按退款前|按原始订单金额|按订单原始金额)计佣',s):values.append('GROSS')
+        if re.search(r'手数料算定基準額[：:]各注文の元金額(?:とします)?[。.]?$',s):values.append('GROSS')
         return values
-    if field=='settlement_cycle':return ['CALENDAR_MONTH'] if '结算周期为自然月' in s else []
+    if field=='settlement_cycle':return ['CALENDAR_MONTH'] if '结算周期为自然月' in s or re.search(r'精算期間[：:]暦月単位(?:[。.]?$|\(毎月1日から月末日まで[、,]初日[・·]最終日を含みます\)[。.]?$)',s) else []
     return []
 
 def extract_contract(content,file_id):

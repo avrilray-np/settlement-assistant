@@ -9,12 +9,13 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Literal, Optional
 from urllib.parse import urlparse
 from fastapi import FastAPI, UploadFile, File, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from .domain import Invalid, uid, period, parse_csv, extract_contract, validate_confirmation, reconcile, RULE_VERSION, FIELDS, candidates
+from .domain import Invalid, uid, period, parse_csv, extract_contract, validate_confirmation, reconcile, RULE_VERSION, FIELDS, candidates, contract_language
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_FILE=MAX_UPLOAD
@@ -222,20 +223,25 @@ def create_app(data_dir=None):
     def ai_config():
         config=ai.settings()
         return dict(configured=bool(config['key']),provider='DeepSeek',model=config['model'])
+    class AnalysisInput(BaseModel):
+        language:Literal['zh','ja']='zh'
     @app.post('/api/tasks/{tid}/runs/{rid}/cases/{cid}/analyze')
-    async def analyze(tid:str,rid:str,cid:str):
+    async def analyze(tid:str,rid:str,cid:str,body:Optional[AnalysisInput]=None):
         with connection() as con:
             t=load(con,tid);run=current_run(t,rid);case=case_in(run,cid)
             if case.get('review_status','PENDING')!='PENDING':raise Invalid('案件已完成人工处理，请保留当前建议与处理记录。')
             revision=len(case.get('ai_history',[]));review_revision=len(case.get('review_history',[]))
             snapshot=copy.deepcopy(case);evidence=copy.deepcopy(run['evidence'])
+            text='\n'.join(p['text'] for p in version(t)['contract']['pages'])
+            language='ja' if (body and body.language=='ja') or contract_language(text)=='ja' else 'zh'
         if ai.settings()['key']:store.claim_ai()
-        result=await ai.generate(snapshot,evidence)
+        # Keep legacy Chinese integrations and two-argument adapters compatible.
+        result=await ai.generate(snapshot,evidence,language='ja') if language=='ja' else await ai.generate(snapshot,evidence)
         if result['status']=='SUCCEEDED':ai.validate_output(result['output'],snapshot)
         with connection() as con:
             t=load(con,tid);run=current_run(t,rid);case=case_in(run,cid)
             if len(case.get('ai_history',[]))!=revision or len(case.get('review_history',[]))!=review_revision:raise Invalid('案件已被更新，请刷新查看最新记录。')
-            result.update(analysis_id=uid('analysis'),created_at=now())
+            result.update(analysis_id=uid('analysis'),created_at=now(),language=language)
             case.setdefault('ai_history',[]).append(result)
             audit(t,'AI_ANALYZED',run_id=rid,case_id=cid,input_version=run['input_version'],analysis_id=result['analysis_id'],status=result['status'],model=result['model'],prompt_version=result['prompt_version'],attempts=result['attempts']);save(con,t)
             return public(t)
