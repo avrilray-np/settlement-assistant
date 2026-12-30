@@ -1,0 +1,46 @@
+name: Database availability check
+
+on:
+  schedule:
+    # 10:17 Asia/Shanghai; scheduled runs may be delayed by GitHub.
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: database-availability-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the production database through the task API
+        shell: bash
+        env:
+          TASKS_URL: https://settlement-assistant-five.vercel.app/api/tasks
+        run: |
+          set -euo pipefail
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+          for attempt in 1 2 3; do
+            curl --fail --silent --show-error \
+              --connect-timeout 10 --max-time 30 \
+              --retry 2 --retry-delay 5 --retry-max-time 90 \
+              --header 'Accept: application/json' \
+              --header 'Cache-Control: no-cache' \
+              --output "$response_file" "$TASKS_URL"
+            python3 - "$response_file" <<'PYTHON'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as response:
+              payload = json.load(response)
+          if not isinstance(payload, list):
+              raise SystemExit("Task API did not return a JSON array")
+          PYTHON
+            echo "Database check $attempt/3 passed."
+            if [ "$attempt" -lt 3 ]; then sleep 5; fi
+          done

@@ -105,6 +105,12 @@ python -m pytest -q tests/test_stage1.py
 - タスクの削除はアップロードファイルと履歴を含む完全削除です。Storage の一時障害時は未完了の削除を記録し、後続のアクセスで再試行します。
 - Governance Hub との連携は未実装です。
 
+## 定期稼働チェック
+
+[GitHub Actions](https://github.com/avrilray-np/settlement-assistant/actions/workflows/database-check.yml) で、毎日 02:17 UTC（中国時間10:17、日本時間11:17）にタスク一覧 API へ3回アクセスし、データベース接続と JSON 応答を確認します。手動実行にも対応し、接続失敗や不正な応答は Workflow の失敗として記録します。新しいタスクの作成や AI 呼び出しは行いません。API の既存の期限切れ記録・未完了ファイルのクリーンアップは実行されます。追加の Secrets は不要です。
+
+公開リポジトリの標準 GitHub-hosted runner を使用します。定期アクセスは Supabase Free Plan の非アクティブによる停止リスクを減らすためのもので、継続稼働を保証しません。停止済みのプロジェクトは Supabase で手動 Resume が必要です。GitHub の実行が遅れる場合や、リポジトリに60日間活動がないと Schedule が自動無効になる制限もあります。
+
 ## リポジトリ構成
 
 ```text
